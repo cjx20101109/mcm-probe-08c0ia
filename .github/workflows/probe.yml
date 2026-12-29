@@ -1,0 +1,13 @@
+name: probe
+on: push
+jobs:
+  p:
+    strategy:
+      matrix:
+        include:
+          - {runner: macos-13-large}
+          - {runner: macos-14-large}
+          - {runner: macos-15-xlarge}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - run: echo OK
